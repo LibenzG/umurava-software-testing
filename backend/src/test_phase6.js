@@ -12,7 +12,7 @@
  * 9. Aggregated platform metrics and simulated financial stats
  */
 
-const BASE_URL = 'http://localhost:5000/api';
+const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:5001/api';
 
 async function req(path, options = {}) {
   const url = `${BASE_URL}${path}`;

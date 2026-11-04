@@ -84,7 +84,7 @@ export default function LandingPage() {
               <span className={`relative inline-flex rounded-full h-2 w-2 ${healthStatus?.success ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
             </span>
             <span>
-              <strong>System Status:</strong> {healthStatus?.success ? 'Backend API Connected & Healthy (Express + SQLite)' : 'Connecting to Backend on Port 5000...'}
+              <strong>System Status:</strong> {healthStatus?.success ? 'Backend API Connected & Healthy (Express + SQLite)' : 'Connecting to Backend on Port 5001...'}
             </span>
           </div>
           <div className="text-slate-500 font-medium">

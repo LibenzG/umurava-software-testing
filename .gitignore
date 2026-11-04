@@ -36,3 +36,11 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Software Testing (SENG 8325) additional environment, SQLite WAL, & report exclusions
+.env.*
+!.env.example
+backend/prisma/*.db-wal
+backend/prisma/*.db-shm
+coverage/
+test-results/

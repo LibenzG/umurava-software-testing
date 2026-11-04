@@ -45,7 +45,7 @@
 
 ### Step 1: Clone or Navigate to the Repository
 ```bash
-cd c:\Users\user\Desktop\UMURAVA
+cd c:\Users\user\Desktop\UMURAVA-SENG8325-GroupE
 ```
 
 ### Step 2: Backend Setup
@@ -59,7 +59,7 @@ npx prisma db push
 # Seed database with Rwandan categories, districts, artisans, clients, and bookings
 node prisma/seed.js
 
-# Start backend REST API server (runs on port 5000)
+# Start backend REST API server (runs on port 5001; uses isolated seng8325_dev.db)
 npm run dev
 ```
 
@@ -69,11 +69,11 @@ In a new terminal:
 cd frontend
 npm install
 
-# Start Vite development server (runs on port 5173)
+# Start Vite development server (runs on port 5174)
 npm run dev
 ```
 
-Visit the application in your browser at `http://localhost:5173`.
+Visit the application in your browser at `http://localhost:5174`.
 
 ---
 
