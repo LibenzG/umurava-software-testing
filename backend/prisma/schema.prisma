@@ -1,0 +1,292 @@
+// backend/prisma/schema.prisma
+// Umurava: Community Skilled Labor & Artisan Booking System (Software Modeling Course Project)
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ==========================================
+// MODELS
+// (SQLite portable schema: Enums represented as validated strings)
+// ==========================================
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  fullName     String
+  phone        String    @unique
+  role         String    @default("CLIENT") // Role: CLIENT | ARTISAN | ADMIN
+  avatarUrl    String?
+  isActive     Boolean   @default(true)
+  deletedAt    DateTime? // Soft-delete support
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // 1-to-1 relationship for artisan role
+  artisanProfile   ArtisanProfile?
+
+  // Relations as client
+  clientBookings   Booking[]       @relation("ClientBookings")
+  reviewsWritten   Review[]        @relation("ClientReviews")
+
+  // Messaging & Notifications
+  sentMessages     Message[]       @relation("SentMessages")
+  receivedMessages Message[]       @relation("ReceivedMessages")
+  notifications    Notification[]
+
+  @@index([role])
+  @@index([email])
+  @@index([isActive])
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String   @unique  // e.g. "Electrical Installation & Repair"
+  slug        String   @unique  // e.g. "electrical"
+  description String?
+  icon        String?           // Lucide icon identifier
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  artisanProfiles ArtisanProfile[]
+  bookings        Booking[]
+}
+
+model ArtisanProfile {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  categoryId         String
+  category           Category           @relation(fields: [categoryId], references: [id])
+
+  bio                String?
+  yearsOfExperience  Int                @default(0)
+  district           String             // Rwanda district (e.g. "Gasabo", "Huye")
+  sector             String             // Rwanda sector (e.g. "Kimironko", "Ngoma")
+  address            String?
+  
+  priceType          String             @default("HOURLY") // PriceType: HOURLY | FIXED
+  startingPrice      Int                // Amount in RWF (integer, no decimals)
+  
+  nationalIdNumber   String?            // Rwandan National ID (16 digits)
+  verificationStatus String             @default("PENDING") // VerificationStatus: PENDING | APPROVED | REJECTED
+  verificationNotes  String?            // Admin review notes upon approval/rejection
+
+  averageRating      Float              @default(0.0)
+  totalReviews       Int                @default(0)
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  // Child collections
+  portfolioImages    PortfolioImage[]
+  certificates       Certificate[]
+  availabilitySlots  AvailabilitySlot[]
+  dateExclusions     DateExclusion[]
+  bookings           Booking[]          @relation("ArtisanBookings")
+  reviews            Review[]           @relation("ArtisanReviews")
+
+  @@index([categoryId, district, verificationStatus])
+  @@index([district])
+  @@index([verificationStatus])
+}
+
+model PortfolioImage {
+  id               String         @id @default(uuid())
+  artisanProfileId String
+  artisanProfile   ArtisanProfile @relation(fields: [artisanProfileId], references: [id], onDelete: Cascade)
+  imageUrl         String
+  title            String?
+  caption          String?
+  createdAt        DateTime       @default(now())
+
+  @@index([artisanProfileId])
+}
+
+model Certificate {
+  id                 String         @id @default(uuid())
+  artisanProfileId   String
+  artisanProfile     ArtisanProfile @relation(fields: [artisanProfileId], references: [id], onDelete: Cascade)
+  title              String         // e.g. "RTB TVET Level 4 Certificate"
+  fileUrl            String
+  issuingOrg         String?        // e.g. "Rwanda TVET Board (RTB)"
+  issueYear          Int?
+  verificationStatus String         @default("PENDING") // PENDING | APPROVED | REJECTED
+  rejectionReason    String?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([artisanProfileId])
+}
+
+model AvailabilitySlot {
+  id               String         @id @default(uuid())
+  artisanProfileId String
+  artisanProfile   ArtisanProfile @relation(fields: [artisanProfileId], references: [id], onDelete: Cascade)
+  
+  // Weekly recurring slot: 0=Sunday, 1=Monday, ... 6=Saturday
+  dayOfWeek        Int?
+  // Specific single date slot/override (UTC)
+  specificDate     DateTime?
+  startTime        String         // Format: "HH:mm" (24-hour e.g. "08:00")
+  endTime          String         // Format: "HH:mm" (24-hour e.g. "17:00")
+  isAvailable      Boolean        @default(true)
+
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([artisanProfileId])
+}
+
+model DateExclusion {
+  id               String         @id @default(uuid())
+  artisanProfileId String
+  artisanProfile   ArtisanProfile @relation(fields: [artisanProfileId], references: [id], onDelete: Cascade)
+  
+  date             DateTime       // The excluded date (stored at midnight UTC)
+  reason           String?        // e.g. "Personal Day Off", "Equipment Maintenance"
+
+  createdAt        DateTime       @default(now())
+
+  @@unique([artisanProfileId, date])
+  @@index([artisanProfileId])
+}
+
+model Booking {
+  id                     String         @id @default(uuid())
+  bookingNumber          String         @unique // e.g. "UMR-2026-A1B2"
+  
+  clientId               String
+  client                 User           @relation("ClientBookings", fields: [clientId], references: [id])
+  
+  artisanProfileId       String
+  artisanProfile         ArtisanProfile @relation("ArtisanBookings", fields: [artisanProfileId], references: [id])
+  
+  categoryId             String
+  category               Category       @relation(fields: [categoryId], references: [id])
+
+  serviceDescription     String
+  jobAddress             String
+  district               String         // Rwanda district
+  sector                 String?        // Rwanda sector (optional)
+  
+  scheduledDate          DateTime       // Date stored in UTC
+  startTime              String         // "HH:mm" (24-hour)
+  endTime                String         // "HH:mm" (24-hour)
+  estimatedDurationHours Float?
+  agreedPrice            Int            // Agreed rate in RWF (integer, no decimals)
+
+  status                 String         @default("PENDING") // PENDING | ACCEPTED | DECLINED | IN_PROGRESS | COMPLETED | CANCELLED
+  cancellationReason     String?
+  declinedReason         String?
+
+  deletedAt              DateTime?      // Soft-delete support
+  createdAt              DateTime       @default(now())
+  updatedAt              DateTime       @updatedAt
+
+  // 1-to-1 Relations
+  payment                Payment?
+  review                 Review?
+
+  // 1-to-many Relations
+  messages               Message[]
+
+  @@index([artisanProfileId, scheduledDate, status])
+  @@index([clientId])
+  @@index([status])
+  @@index([scheduledDate])
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  bookingId  String
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  
+  senderId   String
+  sender     User     @relation("SentMessages", fields: [senderId], references: [id])
+  
+  receiverId String
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id])
+
+  content    String
+  isRead     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([bookingId])
+  @@index([senderId])
+  @@index([receiverId])
+}
+
+model Payment {
+  id             String    @id @default(uuid())
+  bookingId      String    @unique
+  // Financial integrity: do NOT cascade delete payments when bookings are removed
+  booking        Booking   @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  
+  amount         Int       // Amount in RWF (integer, no decimals)
+  method         String    @default("MTN_MOMO") // MTN_MOMO | AIRTEL_MONEY | CASH
+  phoneNumber    String?   // Payer mobile money phone number (e.g. "0788123456")
+  transactionRef String?   // Mobile money transaction reference e.g. "MOMO-RW-94821"
+  status         String    @default("UNPAID") // UNPAID | PENDING | PAID | FAILED | REFUNDED
+  failureReason  String?   // Reason if simulated payment failed
+  simulated      Boolean   @default(true) // Explicit simulated tag
+  paidAt         DateTime?
+  failedAt       DateTime?
+  
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status])
+  @@index([bookingId])
+}
+
+model Review {
+  id               String         @id @default(uuid())
+  bookingId        String         @unique // Exactly 1 review per completed booking
+  booking          Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  
+  clientId         String
+  client           User           @relation("ClientReviews", fields: [clientId], references: [id])
+  
+  artisanProfileId String
+  artisanProfile   ArtisanProfile @relation("ArtisanReviews", fields: [artisanProfileId], references: [id], onDelete: Cascade)
+
+  rating           Int            // Rating 1 to 5 stars
+  comment          String
+  artisanReply     String?        // 1 public reply by artisan
+  artisanRepliedAt DateTime?
+  isHidden         Boolean        @default(false) // Admin can hide abusive reviews
+  hiddenReason     String?
+
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([artisanProfileId])
+  @@index([artisanProfileId, isHidden])
+  @@index([rating])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  title     String
+  message   String
+  type      String   @default("SYSTEM") // BOOKING_UPDATE | NEW_MESSAGE | PAYMENT_UPDATE | ACCOUNT_VERIFICATION | SYSTEM
+  linkUrl   String?  // e.g. "/bookings/UMR-2026-0001"
+  isRead    Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+  @@index([userId])
+}

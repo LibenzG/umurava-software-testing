@@ -1,0 +1,53 @@
+/**
+ * Enums & Status Constants for Umurava
+ * Defined here for strict type-checking, Zod validation, and portable SQLite usage.
+ */
+
+export const ROLES = {
+  CLIENT: 'CLIENT',
+  ARTISAN: 'ARTISAN',
+  ADMIN: 'ADMIN',
+};
+
+export const VERIFICATION_STATUSES = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+};
+
+export const PRICE_TYPES = {
+  HOURLY: 'HOURLY',
+  FIXED: 'FIXED',
+};
+
+export const BOOKING_STATUSES = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+};
+
+export const PAYMENT_STATUSES = {
+  UNPAID: 'UNPAID',
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED',
+};
+
+export const PAYMENT_METHODS = {
+  MTN_MOMO: 'MTN_MOMO',
+  AIRTEL_MONEY: 'AIRTEL_MONEY',
+  CASH: 'CASH',
+};
+
+export const NOTIFICATION_TYPES = {
+  BOOKING_UPDATE: 'BOOKING_UPDATE',
+  NEW_MESSAGE: 'NEW_MESSAGE',
+  PAYMENT_UPDATE: 'PAYMENT_UPDATE',
+  ACCOUNT_VERIFICATION: 'ACCOUNT_VERIFICATION',
+  REVIEW_SUBMITTED: 'REVIEW_SUBMITTED',
+  SYSTEM: 'SYSTEM',
+};
