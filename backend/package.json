@@ -7,6 +7,11 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
+    "test:unit": "node --env-file=.env.test --test tests/unit/*.test.js",
+    "test:functional": "node --env-file=.env.test --test --test-concurrency=1 tests/functional/*.test.js",
+    "test:integration": "node --env-file=.env.test --test --test-concurrency=1 tests/integration/*.test.js",
+    "test:nonfunctional": "node --env-file=.env.test --test --test-concurrency=1 tests/nonfunctional/*.test.js",
+    "test:coverage": "node --env-file=.env.test --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-exclude=src/test_phase*.js tests/unit/*.test.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "node prisma/seed.js",

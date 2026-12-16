@@ -1,0 +1,735 @@
+
+> umurava-backend@1.0.0 test:coverage
+> node --env-file=.env.test --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-exclude=src/test_phase*.js tests/unit/*.test.js
+
+TAP version 13
+# Subtest: UT-002 & UT-004: Availability Window Subtraction & Slot Generator (utils/availability.js)
+    # Subtest: timeToMinutes() & minutesToTime()
+        # Subtest: converts boundary and mid-day HH:mm times accurately both ways
+        ok 1 - converts boundary and mid-day HH:mm times accurately both ways
+          ---
+          duration_ms: 45.2719
+          type: 'test'
+          ...
+        1..1
+    ok 1 - timeToMinutes() & minutesToTime()
+      ---
+      duration_ms: 59.0633
+      type: 'suite'
+      ...
+    # Subtest: computeFreeWindows() — White-Box Branch Coverage of All 5 Interval Topologies
+        # Subtest: returns unchanged working window when bookedIntervals is empty
+        ok 1 - returns unchanged working window when bookedIntervals is empty
+          ---
+          duration_ms: 8.1562
+          type: 'test'
+          ...
+        # Subtest: preserves working window when bookings are strictly before, after, or adjacent (no overlap branch)
+        ok 2 - preserves working window when bookings are strictly before, after, or adjacent (no overlap branch)
+          ---
+          duration_ms: 0.9593
+          type: 'test'
+          ...
+        # Subtest: removes entire working window when booking fully engulfs it (exact or wider)
+        ok 3 - removes entire working window when booking fully engulfs it (exact or wider)
+          ---
+          duration_ms: 4.2417
+          type: 'test'
+          ...
+        # Subtest: left-trims working window when booking overlaps start boundary
+        ok 4 - left-trims working window when booking overlaps start boundary
+          ---
+          duration_ms: 0.757
+          type: 'test'
+          ...
+        # Subtest: right-trims working window when booking overlaps end boundary
+        ok 5 - right-trims working window when booking overlaps end boundary
+          ---
+          duration_ms: 0.7448
+          type: 'test'
+          ...
+        # Subtest: splits working window into two free intervals for interior booking and handles unsorted multiple bookings
+        ok 6 - splits working window into two free intervals for interior booking and handles unsorted multiple bookings
+          ---
+          duration_ms: 1.1518
+          type: 'test'
+          ...
+        # Subtest: sorts and subtracts cleanly across multiple disjoint working windows
+        ok 7 - sorts and subtracts cleanly across multiple disjoint working windows
+          ---
+          duration_ms: 1.8667
+          type: 'test'
+          ...
+        1..7
+    ok 2 - computeFreeWindows() — White-Box Branch Coverage of All 5 Interval Topologies
+      ---
+      duration_ms: 24.4071
+      type: 'suite'
+      ...
+    # Subtest: generateBookableSlots()
+        # Subtest: generates default 60-minute start times for free windows
+        ok 1 - generates default 60-minute start times for free windows
+          ---
+          duration_ms: 20.337
+          type: 'test'
+          ...
+        # Subtest: supports custom 30-minute slot duration and excludes windows shorter than slot duration
+        ok 2 - supports custom 30-minute slot duration and excludes windows shorter than slot duration
+          ---
+          duration_ms: 0.7393
+          type: 'test'
+          ...
+        1..2
+    ok 3 - generateBookableSlots()
+      ---
+      duration_ms: 21.7887
+      type: 'suite'
+      ...
+    1..3
+ok 1 - UT-002 & UT-004: Availability Window Subtraction & Slot Generator (utils/availability.js)
+  ---
+  duration_ms: 109.0339
+  type: 'suite'
+  ...
+# Subtest: UT-002 & UT-005: Date/Time Overlap & Booking Number Utilities (date.js, bookingNumber.js)
+    # Subtest: formatToKigaliTime() & RWANDA_TIMEZONE
+        # Subtest: uses Africa/Kigali timezone and returns empty string for null/undefined/empty input
+        ok 1 - uses Africa/Kigali timezone and returns empty string for null/undefined/empty input
+          ---
+          duration_ms: 29.0473
+          type: 'test'
+          ...
+        # Subtest: formats ISO string and Date objects into UTC+2 Kigali time and honors custom Intl options
+        ok 2 - formats ISO string and Date objects into UTC+2 Kigali time and honors custom Intl options
+          ---
+          duration_ms: 166.8987
+          type: 'test'
+          ...
+        1..2
+    ok 1 - formatToKigaliTime() & RWANDA_TIMEZONE
+      ---
+      duration_ms: 244.4393
+      type: 'suite'
+      ...
+    # Subtest: isValidTimeFormat() — Boundary Value Analysis
+        # Subtest: accepts valid 24-hour HH:mm boundaries (00:00, 08:30, 19:59, 23:59)
+        ok 1 - accepts valid 24-hour HH:mm boundaries (00:00, 08:30, 19:59, 23:59)
+          ---
+          duration_ms: 2.5057
+          type: 'test'
+          ...
+        # Subtest: rejects out-of-range and malformed time strings (24:00, 12:60, 8:00, empty)
+        ok 2 - rejects out-of-range and malformed time strings (24:00, 12:60, 8:00, empty)
+          ---
+          duration_ms: 0.6311
+          type: 'test'
+          ...
+        1..2
+    ok 2 - isValidTimeFormat() — Boundary Value Analysis
+      ---
+      duration_ms: 3.8528
+      type: 'suite'
+      ...
+    # Subtest: compareTimeStrings() & timesOverlap() (UT-002)
+        # Subtest: compares HH:mm strings lexicographically
+        ok 1 - compares HH:mm strings lexicographically
+          ---
+          duration_ms: 5.6104
+          type: 'test'
+          ...
+        # Subtest: detects all overlapping interval topologies (partial, interior, engulfing, identical)
+        ok 2 - detects all overlapping interval topologies (partial, interior, engulfing, identical)
+          ---
+          duration_ms: 1.6961
+          type: 'test'
+          ...
+        # Subtest: allows adjacent touching and strictly disjoint intervals
+        ok 3 - allows adjacent touching and strictly disjoint intervals
+          ---
+          duration_ms: 0.7944
+          type: 'test'
+          ...
+        1..3
+    ok 3 - compareTimeStrings() & timesOverlap() (UT-002)
+      ---
+      duration_ms: 9.5496
+      type: 'suite'
+      ...
+    # Subtest: generateBookingNumber()
+        # Subtest: generates uppercase UMR-YYYY-... identifiers containing the current year
+        ok 1 - generates uppercase UMR-YYYY-... identifiers containing the current year
+          ---
+          duration_ms: 1.65
+          type: 'test'
+          ...
+        1..1
+    ok 4 - generateBookingNumber()
+      ---
+      duration_ms: 2.1288
+      type: 'suite'
+      ...
+    1..4
+ok 2 - UT-002 & UT-005: Date/Time Overlap & Booking Number Utilities (date.js, bookingNumber.js)
+  ---
+  duration_ms: 265.9055
+  type: 'suite'
+  ...
+# Subtest: UT-006 & UT-007: PII Masking, Rwanda Districts, Enums, AppError & Response Helpers
+    # Subtest: maskNationalId() (utils/masking.js)
+        # Subtest: masks valid 16-digit Rwandan National IDs as 4 prefix + 9 asterisks + 3 suffix
+        ok 1 - masks valid 16-digit Rwandan National IDs as 4 prefix + 9 asterisks + 3 suffix
+          ---
+          duration_ms: 6.7797
+          type: 'test'
+          ...
+        # Subtest: returns 16 asterisks when string length is not 16 (boundary 15 and 17)
+        ok 2 - returns 16 asterisks when string length is not 16 (boundary 15 and 17)
+          ---
+          duration_ms: 0.6545
+          type: 'test'
+          ...
+        # Subtest: returns null for null, undefined, empty string, or non-string input
+        ok 3 - returns null for null, undefined, empty string, or non-string input
+          ---
+          duration_ms: 0.6456
+          type: 'test'
+          ...
+        1..3
+    ok 1 - maskNationalId() (utils/masking.js)
+      ---
+      duration_ms: 15.4899
+      type: 'suite'
+      ...
+    # Subtest: sanitizePublicArtisan() (utils/masking.js)
+        # Subtest: returns null when artisan input is null or undefined
+        ok 1 - returns null when artisan input is null or undefined
+          ---
+          duration_ms: 1.9962
+          type: 'test'
+          ...
+        # Subtest: strips nationalIdNumber, verificationNotes, user.passwordHash, user.phone, and user.deletedAt
+        ok 2 - strips nationalIdNumber, verificationNotes, user.passwordHash, user.phone, and user.deletedAt
+          ---
+          duration_ms: 1.4543
+          type: 'test'
+          ...
+        # Subtest: handles artisan object with missing user relation cleanly
+        ok 3 - handles artisan object with missing user relation cleanly
+          ---
+          duration_ms: 0.8186
+          type: 'test'
+          ...
+        1..3
+    ok 2 - sanitizePublicArtisan() (utils/masking.js)
+      ---
+      duration_ms: 5.2402
+      type: 'suite'
+      ...
+    # Subtest: Rwanda Districts & Provinces (constants/districts.js)
+        # Subtest: contains exactly 5 provinces and 30 unique official districts
+        ok 1 - contains exactly 5 provinces and 30 unique official districts
+          ---
+          duration_ms: 4.875
+          type: 'test'
+          ...
+        # Subtest: validates districts case-insensitively with trimming and rejects invalid/non-string inputs
+        ok 2 - validates districts case-insensitively with trimming and rejects invalid/non-string inputs
+          ---
+          duration_ms: 1.6232
+          type: 'test'
+          ...
+        1..2
+    ok 3 - Rwanda Districts & Provinces (constants/districts.js)
+      ---
+      duration_ms: 7.4264
+      type: 'suite'
+      ...
+    # Subtest: Domain Enums, AppError & Response Helpers (enums.js, appError.js, response.js)
+        # Subtest: exports all canonical Umurava domain enum values
+        ok 1 - exports all canonical Umurava domain enum values
+          ---
+          duration_ms: 6.1079
+          type: 'test'
+          ...
+        # Subtest: constructs AppError with statusCode, message, and Error prototype
+        ok 2 - constructs AppError with statusCode, message, and Error prototype
+          ---
+          duration_ms: 0.9111
+          type: 'test'
+          ...
+        # Subtest: formats successResponse and errorResponse with defaults and explicit payloads
+        ok 3 - formats successResponse and errorResponse with defaults and explicit payloads
+          ---
+          duration_ms: 1.6033
+          type: 'test'
+          ...
+        1..3
+    ok 4 - Domain Enums, AppError & Response Helpers (enums.js, appError.js, response.js)
+      ---
+      duration_ms: 9.7366
+      type: 'suite'
+      ...
+    1..4
+ok 3 - UT-006 & UT-007: PII Masking, Rwanda Districts, Enums, AppError & Response Helpers
+  ---
+  duration_ms: 43.8576
+  type: 'suite'
+  ...
+# Subtest: UT-012: Pure Middleware Units (role, validate, error — zero Prisma/DB initialization)
+    # Subtest: authorize() (middleware/role.middleware.js)
+        # Subtest: returns 401 when req.user is missing
+        ok 1 - returns 401 when req.user is missing
+          ---
+          duration_ms: 17.1274
+          type: 'test'
+          ...
+        # Subtest: returns 403 when req.user.role is not in allowedRoles
+        ok 2 - returns 403 when req.user.role is not in allowedRoles
+          ---
+          duration_ms: 1.8218
+          type: 'test'
+          ...
+        # Subtest: calls next() when req.user.role is authorized
+        ok 3 - calls next() when req.user.role is authorized
+          ---
+          duration_ms: 16.8413
+          type: 'test'
+          ...
+        1..3
+    ok 1 - authorize() (middleware/role.middleware.js)
+      ---
+      duration_ms: 46.7677
+      type: 'suite'
+      ...
+    # Subtest: validateRequest() (middleware/validate.middleware.js)
+        # Subtest: replaces req[source] with parsed data and calls next() on valid input
+        ok 1 - replaces req[source] with parsed data and calls next() on valid input
+          ---
+          duration_ms: 9.117
+          type: 'test'
+          ...
+        # Subtest: forwards ZodError to next(err) on invalid query/body input
+        ok 2 - forwards ZodError to next(err) on invalid query/body input
+          ---
+          duration_ms: 7.2318
+          type: 'test'
+          ...
+        1..2
+    ok 2 - validateRequest() (middleware/validate.middleware.js)
+      ---
+      duration_ms: 17.2742
+      type: 'suite'
+      ...
+    # Subtest: notFoundHandler() & errorHandler() (middleware/error.middleware.js)
+        # Subtest: notFoundHandler returns HTTP 404 with req.originalUrl
+        ok 1 - notFoundHandler returns HTTP 404 with req.originalUrl
+          ---
+          duration_ms: 1.4419
+          type: 'test'
+          ...
+        # Subtest: errorHandler maps ZodError to HTTP 400 with field-level errors array
+        ok 2 - errorHandler maps ZodError to HTTP 400 with field-level errors array
+          ---
+          duration_ms: 3.327
+          type: 'test'
+          ...
+        # Subtest: errorHandler maps custom AppError statusCode and hides stack trace in NODE_ENV=test
+        ok 3 - errorHandler maps custom AppError statusCode and hides stack trace in NODE_ENV=test
+          ---
+          duration_ms: 1.5178
+          type: 'test'
+          ...
+        # Subtest: errorHandler defaults unexpected Error to HTTP 500 or existing res.statusCode >= 400
+        ok 4 - errorHandler defaults unexpected Error to HTTP 500 or existing res.statusCode >= 400
+          ---
+          duration_ms: 1.8224
+          type: 'test'
+          ...
+        1..4
+    ok 3 - notFoundHandler() & errorHandler() (middleware/error.middleware.js)
+      ---
+      duration_ms: 11.1685
+      type: 'suite'
+      ...
+    1..3
+ok 4 - UT-012: Pure Middleware Units (role, validate, error — zero Prisma/DB initialization)
+  ---
+  duration_ms: 79.9711
+  type: 'suite'
+  ...
+# Subtest: UT-001 & UT-003: Rwandan Phone Normalization & Carrier Detection (utils/phone.js)
+    # Subtest: normalizeRwandaPhone() — Equivalence Partitions & Boundary Values
+        # Subtest: normalizes local 10-digit MTN (078, 079) and Airtel (072, 073) numbers to E.164 +2507XXXXXXXX
+        ok 1 - normalizes local 10-digit MTN (078, 079) and Airtel (072, 073) numbers to E.164 +2507XXXXXXXX
+          ---
+          duration_ms: 9.0726
+          type: 'test'
+          ...
+        # Subtest: accepts international (+250, 250), bare 9-digit (7XXXXXXXX), and formatted punctuation inputs
+        ok 2 - accepts international (+250, 250), bare 9-digit (7XXXXXXXX), and formatted punctuation inputs
+          ---
+          duration_ms: 9.1646
+          type: 'test'
+          ...
+        # Subtest: rejects unsupported Rwandan/foreign prefixes and invalid digit counts (boundary 8 vs 9 vs 10 subscriber digits)
+        ok 3 - rejects unsupported Rwandan/foreign prefixes and invalid digit counts (boundary 8 vs 9 vs 10 subscriber digits)
+          ---
+          duration_ms: 0.6718
+          type: 'test'
+          ...
+        # Subtest: returns null safely for null, undefined, empty string, and non-string types
+        ok 4 - returns null safely for null, undefined, empty string, and non-string types
+          ---
+          duration_ms: 0.6294
+          type: 'test'
+          ...
+        1..4
+    ok 1 - normalizeRwandaPhone() — Equivalence Partitions & Boundary Values
+      ---
+      duration_ms: 26.3438
+      type: 'suite'
+      ...
+    # Subtest: isValidRwandaPhone() & RW_PHONE_REGEX
+        # Subtest: returns true for valid numbers and false for invalid numbers
+        ok 1 - returns true for valid numbers and false for invalid numbers
+          ---
+          duration_ms: 4.0651
+          type: 'test'
+          ...
+        1..1
+    ok 2 - isValidRwandaPhone() & RW_PHONE_REGEX
+      ---
+      duration_ms: 4.5589
+      type: 'suite'
+      ...
+    # Subtest: getRwandaPhoneCarrier(), isValidMtnPhone(), & isValidAirtelPhone()
+        # Subtest: classifies 078 and 079 prefixes as MTN
+        ok 1 - classifies 078 and 079 prefixes as MTN
+          ---
+          duration_ms: 1.2338
+          type: 'test'
+          ...
+        # Subtest: classifies 072 and 073 prefixes as AIRTEL
+        ok 2 - classifies 072 and 073 prefixes as AIRTEL
+          ---
+          duration_ms: 1.1248
+          type: 'test'
+          ...
+        # Subtest: returns null / false for invalid phone numbers
+        ok 3 - returns null / false for invalid phone numbers
+          ---
+          duration_ms: 0.5829
+          type: 'test'
+          ...
+        1..3
+    ok 3 - getRwandaPhoneCarrier(), isValidMtnPhone(), & isValidAirtelPhone()
+      ---
+      duration_ms: 3.7172
+      type: 'suite'
+      ...
+    1..3
+ok 5 - UT-001 & UT-003: Rwandan Phone Normalization & Carrier Detection (utils/phone.js)
+  ---
+  duration_ms: 40.0496
+  type: 'suite'
+  ...
+# Subtest: UT-ENV: Database & Environment Safety Guard (testDbGuard.js)
+    # Subtest: accepts the active .env.test process environment (seng8325_test.db, NODE_ENV=test, PORT=5002)
+    ok 1 - accepts the active .env.test process environment (seng8325_test.db, NODE_ENV=test, PORT=5002)
+      ---
+      duration_ms: 6.7182
+      type: 'test'
+      ...
+    # Subtest: aborts when NODE_ENV is not "test"
+    ok 2 - aborts when NODE_ENV is not "test"
+      ---
+      duration_ms: 2.341
+      type: 'test'
+      ...
+    # Subtest: aborts when DATABASE_URL points to seng8325_dev.db
+    ok 3 - aborts when DATABASE_URL points to seng8325_dev.db
+      ---
+      duration_ms: 1.1195
+      type: 'test'
+      ...
+    # Subtest: aborts when DATABASE_URL points to Modeling dev.db
+    ok 4 - aborts when DATABASE_URL points to Modeling dev.db
+      ---
+      duration_ms: 0.7328
+      type: 'test'
+      ...
+    # Subtest: aborts when DATABASE_URL is missing or points to an unrecognized DB
+    ok 5 - aborts when DATABASE_URL is missing or points to an unrecognized DB
+      ---
+      duration_ms: 0.9028
+      type: 'test'
+      ...
+    # Subtest: aborts when PORT is 5000 (Modeling) or 5001 (Testing Dev)
+    ok 6 - aborts when PORT is 5000 (Modeling) or 5001 (Testing Dev)
+      ---
+      duration_ms: 1.3111
+      type: 'test'
+      ...
+    1..6
+ok 6 - UT-ENV: Database & Environment Safety Guard (testDbGuard.js)
+  ---
+  duration_ms: 19.6695
+  type: 'suite'
+  ...
+# Subtest: UT-008 & UT-009: Auth & Artisan Zod Validators (auth.validator.js, artisan.validator.js)
+    # Subtest: registerSchema
+        # Subtest: accepts valid CLIENT registration, lowercases email, and normalizes phone to +250
+        ok 1 - accepts valid CLIENT registration, lowercases email, and normalizes phone to +250
+          ---
+          duration_ms: 20.3797
+          type: 'test'
+          ...
+        # Subtest: trims leading/trailing whitespace around email before email format validation (exposes DEF-009)
+        not ok 2 - trims leading/trailing whitespace around email before email format validation (exposes DEF-009)
+          ---
+          duration_ms: 13.8679
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\unit\\validators-auth-artisan.test.js:37:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            Expected whitespace-padded email to be trimmed before .email() validation (auth.validator.js:15-16 chains .email() before .trim())
+            
+            false !== true
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/unit/validators-auth-artisan.test.js:42:14)
+            Test.runInAsyncScope (node:async_hooks:214:14)
+            Test.run (node:internal/test_runner/test:1047:25)
+            Suite.processPendingSubtests (node:internal/test_runner/test:744:18)
+            Test.postRun (node:internal/test_runner/test:1173:19)
+            Test.run (node:internal/test_runner/test:1101:12)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+          ...
+        # Subtest: accepts valid ARTISAN registration with conditional trade fields and 16-digit NID
+        ok 3 - accepts valid ARTISAN registration with conditional trade fields and 16-digit NID
+          ---
+          duration_ms: 2.3638
+          type: 'test'
+          ...
+        # Subtest: rejects public ADMIN role registration
+        ok 4 - rejects public ADMIN role registration
+          ---
+          duration_ms: 4.6896
+          type: 'test'
+          ...
+        # Subtest: enforces password boundary values (7 vs 8 chars, missing digit, missing letter)
+        ok 5 - enforces password boundary values (7 vs 8 chars, missing digit, missing letter)
+          ---
+          duration_ms: 4.5674
+          type: 'test'
+          ...
+        # Subtest: enforces ARTISAN superRefine required categoryId, district, and sector
+        ok 6 - enforces ARTISAN superRefine required categoryId, district, and sector
+          ---
+          duration_ms: 1.8733
+          type: 'test'
+          ...
+        # Subtest: rejects invalid phone, invalid district, and non-16-digit nationalIdNumber
+        ok 7 - rejects invalid phone, invalid district, and non-16-digit nationalIdNumber
+          ---
+          duration_ms: 6.4135
+          type: 'test'
+          ...
+        1..7
+    not ok 1 - registerSchema
+      ---
+      duration_ms: 98.9066
+      type: 'suite'
+      location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\unit\\validators-auth-artisan.test.js:21:3'
+      failureType: 'subtestsFailed'
+      error: '1 subtest failed'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        async Promise.all (index 0)
+      ...
+    # Subtest: loginSchema, updateProfileSchema, & changePasswordSchema
+        # Subtest: validates loginSchema non-empty credentials
+        ok 1 - validates loginSchema non-empty credentials
+          ---
+          duration_ms: 24.4126
+          type: 'test'
+          ...
+        # Subtest: validates updateProfileSchema optional transforms and rejects invalid phone/district/URL
+        ok 2 - validates updateProfileSchema optional transforms and rejects invalid phone/district/URL
+          ---
+          duration_ms: 2.8355
+          type: 'test'
+          ...
+        # Subtest: validates changePasswordSchema complexity rules
+        ok 3 - validates changePasswordSchema complexity rules
+          ---
+          duration_ms: 7.73
+          type: 'test'
+          ...
+        1..3
+    ok 2 - loginSchema, updateProfileSchema, & changePasswordSchema
+      ---
+      duration_ms: 36.3035
+      type: 'suite'
+      ...
+    # Subtest: artisanFilterSchema, updateArtisanProfileSchema, & certificateUploadSchema
+        # Subtest: applies defaults and enforces minRating (0..5), limit (1..50), and district in artisanFilterSchema
+        ok 1 - applies defaults and enforces minRating (0..5), limit (1..50), and district in artisanFilterSchema
+          ---
+          duration_ms: 16.5096
+          type: 'test'
+          ...
+        # Subtest: validates updateArtisanProfileSchema bounds (yearsOfExperience 0..50, district, NID)
+        ok 2 - validates updateArtisanProfileSchema bounds (yearsOfExperience 0..50, district, NID)
+          ---
+          duration_ms: 6.5114
+          type: 'test'
+          ...
+        # Subtest: validates certificateUploadSchema title and issueYear boundaries (1970..currentYear)
+        ok 3 - validates certificateUploadSchema title and issueYear boundaries (1970..currentYear)
+          ---
+          duration_ms: 1.8281
+          type: 'test'
+          ...
+        1..3
+    ok 3 - artisanFilterSchema, updateArtisanProfileSchema, & certificateUploadSchema
+      ---
+      duration_ms: 26.0413
+      type: 'suite'
+      ...
+    1..3
+not ok 7 - UT-008 & UT-009: Auth & Artisan Zod Validators (auth.validator.js, artisan.validator.js)
+  ---
+  duration_ms: 197.4862
+  type: 'suite'
+  location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\unit\\validators-auth-artisan.test.js:20:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: UT-010 & UT-011: Booking, Payment, Review, Message, Category & Admin Validators
+    # Subtest: Booking & Availability Validators (booking.validator.js)
+        # Subtest: accepts valid booking payloads using either jobDescription/address or serviceDescription/jobAddress
+        ok 1 - accepts valid booking payloads using either jobDescription/address or serviceDescription/jobAddress
+          ---
+          duration_ms: 30.4271
+          type: 'test'
+          ...
+        # Subtest: rejects missing description, missing address, startTime >= endTime, bad district, and bad date/time
+        ok 2 - rejects missing description, missing address, startTime >= endTime, bad district, and bad date/time
+          ---
+          duration_ms: 7.6396
+          type: 'test'
+          ...
+        # Subtest: validates updateBookingStatusSchema, bookingFilterSchema, availabilityQuerySchema, weekly slots & date exclusions
+        ok 3 - validates updateBookingStatusSchema, bookingFilterSchema, availabilityQuerySchema, weekly slots & date exclusions
+          ---
+          duration_ms: 51.0261
+          type: 'test'
+          ...
+        1..3
+    ok 1 - Booking & Availability Validators (booking.validator.js)
+      ---
+      duration_ms: 99.5891
+      type: 'suite'
+      ...
+    # Subtest: Payment, Review, Message & Category Validators
+        # Subtest: validates initiatePaymentSchema and confirmCashPaymentSchema
+        ok 1 - validates initiatePaymentSchema and confirmCashPaymentSchema
+          ---
+          duration_ms: 1.5437
+          type: 'test'
+          ...
+        # Subtest: enforces createReviewSchema (rating 1..5 int, comment 5..500) and reply/hide/query schemas
+        ok 2 - enforces createReviewSchema (rating 1..5 int, comment 5..500) and reply/hide/query schemas
+          ---
+          duration_ms: 3.3812
+          type: 'test'
+          ...
+        # Subtest: enforces sendMessageSchema (1..1000 trimmed) and category slug rules
+        ok 3 - enforces sendMessageSchema (1..1000 trimmed) and category slug rules
+          ---
+          duration_ms: 6.2107
+          type: 'test'
+          ...
+        1..3
+    ok 2 - Payment, Review, Message & Category Validators
+      ---
+      duration_ms: 12.0244
+      type: 'suite'
+      ...
+    # Subtest: Admin Validators (admin.validator.js)
+        # Subtest: enforces APPROVED/REJECTED enum and rejectionReason >= 5 chars on verifyArtisanSchema & verifyCertificateSchema
+        ok 1 - enforces APPROVED/REJECTED enum and rejectionReason >= 5 chars on verifyArtisanSchema & verifyCertificateSchema
+          ---
+          duration_ms: 8.5574
+          type: 'test'
+          ...
+        # Subtest: validates updateUserStatusSchema, getUsersQuerySchema, and getArtisansQuerySchema
+        ok 2 - validates updateUserStatusSchema, getUsersQuerySchema, and getArtisansQuerySchema
+          ---
+          duration_ms: 1.7817
+          type: 'test'
+          ...
+        1..2
+    ok 3 - Admin Validators (admin.validator.js)
+      ---
+      duration_ms: 11.1834
+      type: 'suite'
+      ...
+    1..3
+ok 8 - UT-010 & UT-011: Booking, Payment, Review, Message, Category & Admin Validators
+  ---
+  duration_ms: 133.1178
+  type: 'suite'
+  ...
+1..8
+# tests 73
+# suites 31
+# pass 72
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5192.9228
+# start of coverage report
+# -------------------------------------------------------------------------
+# file                     | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------------
+# src                      |        |          |         | 
+#  constants               |        |          |         | 
+#   districts.js           | 100.00 |   100.00 |  100.00 | 
+#   enums.js               | 100.00 |   100.00 |  100.00 | 
+#  middleware              |        |          |         | 
+#   error.middleware.js    |  65.75 |    85.71 |  100.00 | 35-59
+#   role.middleware.js     | 100.00 |   100.00 |  100.00 | 
+#   validate.middleware.js | 100.00 |   100.00 |  100.00 | 
+#  utils                   |        |          |         | 
+#   appError.js            | 100.00 |   100.00 |  100.00 | 
+#   availability.js        | 100.00 |   100.00 |  100.00 | 
+#   bookingNumber.js       | 100.00 |   100.00 |  100.00 | 
+#   date.js                | 100.00 |   100.00 |  100.00 | 
+#   masking.js             | 100.00 |   100.00 |  100.00 | 
+#   phone.js               |  98.18 |    94.44 |  100.00 | 46
+#   response.js            | 100.00 |   100.00 |  100.00 | 
+#  validators              |        |          |         | 
+#   admin.validator.js     | 100.00 |   100.00 |  100.00 | 
+#   artisan.validator.js   | 100.00 |   100.00 |  100.00 | 
+#   auth.validator.js      |  96.41 |    94.74 |  100.00 | 99-104
+#   booking.validator.js   | 100.00 |   100.00 |  100.00 | 
+#   category.validator.js  | 100.00 |   100.00 |  100.00 | 
+#   message.validator.js   | 100.00 |   100.00 |  100.00 | 
+#   payment.validator.js   | 100.00 |   100.00 |  100.00 | 
+#   review.validator.js    | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------------------
+# all files                |  96.83 |    97.14 |  100.00 | 
+# -------------------------------------------------------------------------
+# end of coverage report

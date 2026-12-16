@@ -1,0 +1,60 @@
+{
+    "measuredAt":  "2026-12-16T11:31:48.690Z",
+    "targetServer":  "http://localhost:5001",
+    "machine":  {
+                    "platform":  "Windows_NT 10.0.19045 (x64)",
+                    "cpuModel":  "Intel(R) Core(TM) i5-6200U CPU @ 2.30GHz",
+                    "logicalCores":  4,
+                    "totalRamGB":  23.88,
+                    "nodeVersion":  "v22.20.0"
+                },
+    "sequential30x":  {
+                          "GET /api/health":  {
+                                                  "count":  30,
+                                                  "minMs":  3.51,
+                                                  "avgMs":  6.22,
+                                                  "p50Ms":  5.04,
+                                                  "p95Ms":  10.3,
+                                                  "maxMs":  13.98,
+                                                  "targetP95Ms":  50
+                                              },
+                          "GET /api/districts":  {
+                                                     "count":  30,
+                                                     "minMs":  3.31,
+                                                     "avgMs":  5.08,
+                                                     "p50Ms":  4.3,
+                                                     "p95Ms":  8.53,
+                                                     "maxMs":  9.61,
+                                                     "targetP95Ms":  500
+                                                 },
+                          "GET /api/categories":  {
+                                                      "count":  30,
+                                                      "minMs":  7.49,
+                                                      "avgMs":  10.61,
+                                                      "p50Ms":  10.71,
+                                                      "p95Ms":  17,
+                                                      "maxMs":  17.36,
+                                                      "targetP95Ms":  500
+                                                  },
+                          "GET /api/artisans?limit=10":  {
+                                                             "count":  30,
+                                                             "minMs":  12.84,
+                                                             "avgMs":  17.05,
+                                                             "p50Ms":  16.54,
+                                                             "p95Ms":  21.5,
+                                                             "maxMs":  26.35,
+                                                             "targetP95Ms":  500
+                                                         }
+                      },
+    "concurrent20xArtisans":  {
+                                  "wallTimeMs":  271.14,
+                                  "successRatePct":  100,
+                                  "count":  20,
+                                  "minMs":  49.99,
+                                  "avgMs":  190.58,
+                                  "p50Ms":  173.12,
+                                  "p95Ms":  242.06,
+                                  "maxMs":  251.99,
+                                  "targetP95Ms":  2000
+                              }
+}

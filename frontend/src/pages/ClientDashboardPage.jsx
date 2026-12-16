@@ -19,6 +19,7 @@ import {
   ChevronRight,
   MessageSquare,
   CreditCard,
+  X,
 } from 'lucide-react';
 import BookingChatModal from '../components/BookingChatModal';
 import PaymentModal from '../components/PaymentModal';
@@ -363,8 +364,8 @@ export default function ClientDashboardPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5">
-                      {/* Chat button for active or completed bookings */}
-                      {['ACCEPTED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'].includes(booking.status) && (
+                      {/* Chat button for accepted, in-progress, or completed bookings (FR-CHAT-002 / BR-13) */}
+                      {['ACCEPTED', 'IN_PROGRESS', 'COMPLETED'].includes(booking.status) && (
                         <button
                           type="button"
                           onClick={() => setChatBooking(booking)}
@@ -520,7 +521,7 @@ export default function ClientDashboardPage() {
 
             <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center space-x-2">
-                {['ACCEPTED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'].includes(selectedBooking.status) && (
+                {['ACCEPTED', 'IN_PROGRESS', 'COMPLETED'].includes(selectedBooking.status) && (
                   <button
                     type="button"
                     onClick={() => {

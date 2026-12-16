@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import prisma from '../config/prisma.js';
+import { getJwtSecret } from '../config/jwt.js';
 
 /**
  * Authentication Middleware
@@ -24,12 +25,11 @@ export const authenticate = async (req, res, next) => {
       });
     }
 
+    const jwtSecret = getJwtSecret();
+
     let decoded;
     try {
-      decoded = jwt.verify(
-        token,
-        process.env.JWT_SECRET || 'umurava_super_secret_jwt_key_2026_auca_software_modeling'
-      );
+      decoded = jwt.verify(token, jwtSecret);
     } catch (err) {
       if (err.name === 'TokenExpiredError') {
         return res.status(401).json({

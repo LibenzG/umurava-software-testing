@@ -261,11 +261,11 @@ export default function ArtisanDashboardPage() {
     setConfirmingCashId(bookingId);
     try {
       const res = await confirmCashPayment(bookingId);
-      if (res.data?.success) {
+      if (res?.success) {
         await loadBookings();
       }
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to confirm cash receipt');
+      alert(err?.message || 'Failed to confirm cash receipt');
     } finally {
       setConfirmingCashId(null);
     }
@@ -816,8 +816,8 @@ export default function ArtisanDashboardPage() {
 
                       {/* Transition Action Buttons */}
                       <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-                        {/* Chat button for active or completed bookings */}
-                        {['ACCEPTED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'].includes(booking.status) && (
+                        {/* Chat button for accepted, in-progress, or completed bookings (FR-CHAT-002 / BR-13) */}
+                        {['ACCEPTED', 'IN_PROGRESS', 'COMPLETED'].includes(booking.status) && (
                           <button
                             type="button"
                             onClick={() => setChatBooking(booking)}

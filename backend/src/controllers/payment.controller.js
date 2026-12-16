@@ -384,6 +384,14 @@ export const getBookingPayment = async (req, res, next) => {
       return errorResponse(res, 403, 'Unauthorized to view payment for this booking');
     }
 
+    const canViewCounterpartPhones =
+      isAdmin ||
+      [
+        BOOKING_STATUSES.ACCEPTED,
+        BOOKING_STATUSES.IN_PROGRESS,
+        BOOKING_STATUSES.COMPLETED,
+      ].includes(booking.status);
+
     const receipt = {
       bookingId: booking.id,
       bookingNumber: booking.bookingNumber,
@@ -394,13 +402,19 @@ export const getBookingPayment = async (req, res, next) => {
       client: {
         id: booking.client.id,
         fullName: booking.client.fullName,
-        phone: booking.client.phone,
+        phone: canViewCounterpartPhones || isClient ? booking.client.phone : null,
+        ...(!canViewCounterpartPhones && !isClient && {
+          phoneNotice: 'Phone number revealed once booking is accepted.',
+        }),
         email: booking.client.email,
       },
       artisan: {
         id: booking.artisanProfile.userId,
         fullName: booking.artisanProfile.user.fullName,
-        phone: booking.artisanProfile.user.phone,
+        phone: canViewCounterpartPhones || isArtisan ? booking.artisanProfile.user.phone : null,
+        ...(!canViewCounterpartPhones && !isArtisan && {
+          phoneNotice: 'Phone number revealed once booking is accepted.',
+        }),
         category: booking.artisanProfile.category.name,
       },
       agreedPrice: booking.agreedPrice,

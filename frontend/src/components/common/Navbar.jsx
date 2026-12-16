@@ -165,6 +165,13 @@ export default function Navbar() {
           >
             Skills & Trades
           </Link>
+          <Link
+            to="/#how-it-works"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
+          >
+            How It Works
+          </Link>
 
           <div className="pt-4 border-t border-slate-100 space-y-2">
             {isAuthenticated ? (

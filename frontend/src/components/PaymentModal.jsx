@@ -35,21 +35,24 @@ export default function PaymentModal({ booking, onClose, onPaymentSuccess }) {
 
       const res = await initiatePayment(booking.id, payload);
 
-      if (res.data?.success) {
-        setReceipt(res.data.data.payment);
+      if (res?.success) {
+        const payment = res.data?.payment;
+        if (payment) {
+          setReceipt(payment);
+        }
         if (onPaymentSuccess) {
-          onPaymentSuccess(res.data.data.payment);
+          onPaymentSuccess(payment);
         }
       }
     } catch (err) {
       const msg =
-        err.response?.data?.message ||
-        err.response?.data?.error ||
+        err?.message ||
+        (typeof err?.error === 'string' ? err.error : null) ||
         'Payment failed to process';
       setError(msg);
       // If error payload included simulated failed payment record
-      if (err.response?.data?.error?.payment) {
-        setReceipt(err.response.data.error.payment);
+      if (err?.error?.payment) {
+        setReceipt(err.error.payment);
       }
     } finally {
       setLoading(false);

@@ -1,0 +1,385 @@
+
+> umurava-backend@1.0.0 test:functional
+> node --env-file=.env.test --test --test-concurrency=1 tests/functional/*.test.js
+
+TAP version 13
+# Subtest: Phase 2A Functional Tests: FT-001 & FT-002 (Authentication, Registration & RBAC)
+    # Subtest: FT-001: User Registration (FR-AUTH-001, FR-AUTH-002, FR-AUTH-003, FR-AUTH-004)
+        # Subtest: registers a valid CLIENT with local 078 phone normalized to +250 and omits passwordHash (201)
+        ok 1 - registers a valid CLIENT with local 078 phone normalized to +250 and omits passwordHash (201)
+          ---
+          duration_ms: 544.6415
+          type: 'test'
+          ...
+        # Subtest: registers a valid ARTISAN with PENDING verificationStatus and masked National ID (201)
+        ok 2 - registers a valid ARTISAN with PENDING verificationStatus and masked National ID (201)
+          ---
+          duration_ms: 608.2776
+          type: 'test'
+          ...
+        # Subtest: rejects duplicate email (409) and cross-format duplicate phone +250 vs 078 (409)
+        ok 3 - rejects duplicate email (409) and cross-format duplicate phone +250 vs 078 (409)
+          ---
+          duration_ms: 112.1873
+          type: 'test'
+          ...
+        # Subtest: rejects weak password (7 chars), non-Rwandan phone, and public ADMIN registration (400)
+        ok 4 - rejects weak password (7 chars), non-Rwandan phone, and public ADMIN registration (400)
+          ---
+          duration_ms: 117.2045
+          type: 'test'
+          ...
+        1..4
+    ok 1 - FT-001: User Registration (FR-AUTH-001, FR-AUTH-002, FR-AUTH-003, FR-AUTH-004)
+      ---
+      duration_ms: 1387.672
+      type: 'suite'
+      ...
+    # Subtest: FT-002: Login, Deactivated Account Block, Token Guards, & RBAC (FR-AUTH-005, 006, 008, FR-USER-001)
+        # Subtest: logs in validly (200) and rejects wrong password & unknown email (401)
+        ok 1 - logs in validly (200) and rejects wrong password & unknown email (401)
+          ---
+          duration_ms: 1273.9921
+          type: 'test'
+          ...
+        # Subtest: blocks login for deactivated user (403) and masks National ID on GET /api/auth/me
+        ok 2 - blocks login for deactivated user (403) and masks National ID on GET /api/auth/me
+          ---
+          duration_ms: 653.3104
+          type: 'test'
+          ...
+        # Subtest: rejects missing/invalid Bearer JWT (401) and enforces CLIENT/ARTISAN/ADMIN RBAC (200 vs 403)
+        ok 3 - rejects missing/invalid Bearer JWT (401) and enforces CLIENT/ARTISAN/ADMIN RBAC (200 vs 403)
+          ---
+          duration_ms: 162.6776
+          type: 'test'
+          ...
+        1..3
+    ok 2 - FT-002: Login, Deactivated Account Block, Token Guards, & RBAC (FR-AUTH-005, 006, 008, FR-USER-001)
+      ---
+      duration_ms: 2092.7157
+      type: 'suite'
+      ...
+    1..2
+ok 1 - Phase 2A Functional Tests: FT-001 & FT-002 (Authentication, Registration & RBAC)
+  ---
+  duration_ms: 4923.8531
+  type: 'suite'
+  ...
+# Subtest: Phase 2A Functional Tests: FT-003 & FT-004 (Artisan Search, Privacy, Profile & Uploads)
+    # Subtest: FT-003: Artisan Search, Filtering, Pagination, Districts & Public Privacy (FR-SEARCH-001..004)
+        # Subtest: returns only APPROVED active artisans, excludes PENDING artisan, and suppresses PII fields
+        ok 1 - returns only APPROVED active artisans, excludes PENDING artisan, and suppresses PII fields
+          ---
+          duration_ms: 183.639
+          type: 'test'
+          ...
+        # Subtest: filters by district and price bounds, rejects invalid district (400), and returns 404 for pending artisan detail
+        ok 2 - filters by district and price bounds, rejects invalid district (400), and returns 404 for pending artisan detail
+          ---
+          duration_ms: 2074.0063
+          type: 'test'
+          ...
+        # Subtest: returns all 30 official Rwandan districts grouped by 5 provinces from GET /api/districts
+        ok 3 - returns all 30 official Rwandan districts grouped by 5 provinces from GET /api/districts
+          ---
+          duration_ms: 200.895
+          type: 'test'
+          ...
+        1..3
+    ok 1 - FT-003: Artisan Search, Filtering, Pagination, Districts & Public Privacy (FR-SEARCH-001..004)
+      ---
+      duration_ms: 2462.8574
+      type: 'suite'
+      ...
+    # Subtest: FT-004: Artisan Profile Updates, Auto-Reset, Portfolio & Certificate Uploads (FR-ART-001..004)
+        # Subtest: updates artisan profile and auto-resets REJECTED profile back to PENDING on bio/NID edit (FR-ART-002)
+        not ok 1 - updates artisan profile and auto-resets REJECTED profile back to PENDING on bio/NID edit (FR-ART-002)
+          ---
+          duration_ms: 4006.1731
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-003-004-search-artisan-uploads.test.js:164:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            DEF-011 CONFIRMED: PATCH /api/artisans/me left REJECTED artisan in "REJECTED" instead of auto-resetting to PENDING (violates FR-ART-002)
+            + actual - expected
+            
+            + 'REJECTED'
+            - 'PENDING'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 'PENDING'
+          actual: 'REJECTED'
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/functional/ft-003-004-search-artisan-uploads.test.js:181:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: uploads valid PNG portfolio image (201), blocks outsider/client delete/upload (403), and deletes owned image (200)
+        ok 2 - uploads valid PNG portfolio image (201), blocks outsider/client delete/upload (403), and deletes owned image (200)
+          ---
+          duration_ms: 203.6921
+          type: 'test'
+          ...
+        # Subtest: uploads valid PDF certificate (201 PENDING) and rejects disallowed MIME (.txt) & >5 MB oversized file (400)
+        ok 3 - uploads valid PDF certificate (201 PENDING) and rejects disallowed MIME (.txt) & >5 MB oversized file (400)
+          ---
+          duration_ms: 1006.604
+          type: 'test'
+          ...
+        1..3
+    not ok 2 - FT-004: Artisan Profile Updates, Auto-Reset, Portfolio & Certificate Uploads (FR-ART-001..004)
+      ---
+      duration_ms: 5225.0283
+      type: 'suite'
+      location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-003-004-search-artisan-uploads.test.js:161:3'
+      failureType: 'subtestsFailed'
+      error: '1 subtest failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..2
+not ok 2 - Phase 2A Functional Tests: FT-003 & FT-004 (Artisan Search, Privacy, Profile & Uploads)
+  ---
+  duration_ms: 34303.3512
+  type: 'suite'
+  location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-003-004-search-artisan-uploads.test.js:21:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Phase 2A Functional Tests: FT-005 & FT-006 (Availability, Double-Booking & Booking Lifecycle)
+    # Subtest: FT-005: Availability Slots, Date Exclusions, & Double-Booking Prevention (FR-AVAIL-001..003, FR-BOOK-004)
+        # Subtest: creates future date exclusion (201), rejects duplicate exclusion (409), and reports isDayOff publicly
+        ok 1 - creates future date exclusion (201), rejects duplicate exclusion (409), and reports isDayOff publicly
+          ---
+          duration_ms: 372.5705
+          type: 'test'
+          ...
+        # Subtest: rejects past date exclusion on POST /api/artisans/me/availability/exclusions (FR-AVAIL-002 -> probes DEF-012)
+        not ok 2 - rejects past date exclusion on POST /api/artisans/me/availability/exclusions (FR-AVAIL-002 -> probes DEF-012)
+          ---
+          duration_ms: 92.7214
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-005-006-availability-bookings.test.js:163:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            DEF-012 CONFIRMED: POST /api/artisans/me/availability/exclusions accepted past date "2020-01-15" with HTTP 201 instead of 400 (violates FR-AVAIL-002)
+            
+            201 !== 400
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 400
+          actual: 201
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/functional/ft-005-006-availability-bookings.test.js:169:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: rejects overlapping weekly recurring slots on PUT /api/artisans/me/availability/slots (FR-AVAIL-001 -> probes DEF-010)
+        not ok 3 - rejects overlapping weekly recurring slots on PUT /api/artisans/me/availability/slots (FR-AVAIL-001 -> probes DEF-010)
+          ---
+          duration_ms: 606.5316
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-005-006-availability-bookings.test.js:176:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            DEF-010 CONFIRMED: PUT /api/artisans/me/availability/slots accepted overlapping Monday slots (08:00-12:00 & 11:00-15:00) with HTTP 200 instead of 400 (violates FR-AVAIL-001)
+            
+            200 !== 400
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 400
+          actual: 200
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/functional/ft-005-006-availability-bookings.test.js:206:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: rejects booking on excluded date (400), past date (400), and outside working hours (400)
+        ok 4 - rejects booking on excluded date (400), past date (400), and outside working hours (400)
+          ---
+          duration_ms: 100.3952
+          type: 'test'
+          ...
+# [Server Error] POST /api/bookings: This time slot is no longer available as another booking overlaps with it
+        # Subtest: blocks overlapping booking (409) and allows adjacent non-overlapping slot (201)
+        ok 5 - blocks overlapping booking (409) and allows adjacent non-overlapping slot (201)
+          ---
+          duration_ms: 303.6879
+          type: 'test'
+          ...
+        1..5
+    not ok 1 - FT-005: Availability Slots, Date Exclusions, & Double-Booking Prevention (FR-AVAIL-001..003, FR-BOOK-004)
+      ---
+      duration_ms: 1494.2332
+      type: 'suite'
+      location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-005-006-availability-bookings.test.js:136:3'
+      failureType: 'subtestsFailed'
+      error: '2 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        async Promise.all (index 0)
+      ...
+    # Subtest: FT-006: Pricing Models, Phone Masking, Lifecycle Transitions & Soft-Delete (FR-BOOK-001..008)
+        # Subtest: computes FIXED flat rate regardless of duration and blocks ARTISAN/ADMIN from creating bookings (403)
+        ok 1 - computes FIXED flat rate regardless of duration and blocks ARTISAN/ADMIN from creating bookings (403)
+          ---
+          duration_ms: 1161.2452
+          type: 'test'
+          ...
+        # Subtest: enforces phone masking on PENDING, unmasks on ACCEPTED, validates state transitions & terminal immutability
+        ok 2 - enforces phone masking on PENDING, unmasks on ACCEPTED, validates state transitions & terminal immutability
+          ---
+          duration_ms: 521.3381
+          type: 'test'
+          ...
+        # Subtest: allows client cancellation from PENDING and soft-deletion via DELETE /api/bookings/:id
+        ok 3 - allows client cancellation from PENDING and soft-deletion via DELETE /api/bookings/:id
+          ---
+          duration_ms: 214.4539
+          type: 'test'
+          ...
+        1..3
+    ok 2 - FT-006: Pricing Models, Phone Masking, Lifecycle Transitions & Soft-Delete (FR-BOOK-001..008)
+      ---
+      duration_ms: 1909.704
+      type: 'suite'
+      ...
+    1..2
+not ok 3 - Phase 2A Functional Tests: FT-005 & FT-006 (Availability, Double-Booking & Booking Lifecycle)
+  ---
+  duration_ms: 24505.2242
+  type: 'suite'
+  location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\functional\\ft-005-006-availability-bookings.test.js:15:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: Phase 2A Functional Tests: FT-007, FT-008 & FT-009 (Payments, Chat & Reviews)
+    # Subtest: FT-008: In-App Booking Chat, Status Gating, XSS Escaping & Read-Only Rules (FR-CHAT-001..002)
+        # Subtest: blocks chat while PENDING (400), blocks outsider (403), escapes XSS when ACCEPTED, and enforces ADMIN read-only
+        ok 1 - blocks chat while PENDING (400), blocks outsider (403), escapes XSS when ACCEPTED, and enforces ADMIN read-only
+          ---
+          duration_ms: 5150.5952
+          type: 'test'
+          ...
+        1..1
+    ok 1 - FT-008: In-App Booking Chat, Status Gating, XSS Escaping & Read-Only Rules (FR-CHAT-001..002)
+      ---
+      duration_ms: 5205.908
+      type: 'suite'
+      ...
+    # Subtest: FT-007: Simulated Payments — MTN MoMo, Airtel, Failure, Tamper, Double-Pay & Cash (FR-PAY-001..004)
+        # Subtest: blocks premature payment before COMPLETED (400), then rejects carrier mismatch & simulated failure
+        ok 1 - blocks premature payment before COMPLETED (400), then rejects carrier mismatch & simulated failure
+          ---
+          duration_ms: 1529.9109
+          type: 'test'
+          ...
+        # Subtest: succeeds on valid MTN_MOMO retry, ignores tampered amount, and blocks double payment (400)
+        ok 2 - succeeds on valid MTN_MOMO retry, ignores tampered amount, and blocks double payment (400)
+          ---
+          duration_ms: 262.6065
+          type: 'test'
+          ...
+        # Subtest: enforces two-step CASH initiation (PENDING) and assigned-artisan-only confirmation (PAID)
+        ok 3 - enforces two-step CASH initiation (PENDING) and assigned-artisan-only confirmation (PAID)
+          ---
+          duration_ms: 738.3446
+          type: 'test'
+          ...
+        1..3
+    ok 2 - FT-007: Simulated Payments — MTN MoMo, Airtel, Failure, Tamper, Double-Pay & Cash (FR-PAY-001..004)
+      ---
+      duration_ms: 2532.5145
+      type: 'suite'
+      ...
+    # Subtest: FT-009: Reviews, Uniqueness, Artisan Reply & Admin Hide Rating Recalculation (FR-REV-001..003)
+        # Subtest: blocks review before COMPLETED (400), accepts single review (201), and blocks duplicate review
+        ok 1 - blocks review before COMPLETED (400), accepts single review (201), and blocks duplicate review
+          ---
+          duration_ms: 393.6073
+          type: 'test'
+          ...
+        # Subtest: allows single artisan reply and recalculates averageRating to 0.0 when Admin hides sole review
+        ok 2 - allows single artisan reply and recalculates averageRating to 0.0 when Admin hides sole review
+          ---
+          duration_ms: 417.9826
+          type: 'test'
+          ...
+        1..2
+    ok 3 - FT-009: Reviews, Uniqueness, Artisan Reply & Admin Hide Rating Recalculation (FR-REV-001..003)
+      ---
+      duration_ms: 813.3944
+      type: 'suite'
+      ...
+    1..3
+ok 4 - Phase 2A Functional Tests: FT-007, FT-008 & FT-009 (Payments, Chat & Reviews)
+  ---
+  duration_ms: 14642.7095
+  type: 'suite'
+  ...
+# Subtest: Phase 2A Functional Tests: FT-010 (Admin Verification Queue, Users, Stats & Categories)
+    # Subtest: FT-010: Admin RBAC, Queue, Unmasked NID, Approval/Rejection, User Suspension & Category Rules
+        # Subtest: blocks non-admin (403) and unauthenticated (401) callers from admin endpoints
+        ok 1 - blocks non-admin (403) and unauthenticated (401) callers from admin endpoints
+          ---
+          duration_ms: 292.0937
+          type: 'test'
+          ...
+        # Subtest: returns platform KPIs and unmasked 16-digit NID to ADMIN in verification queue (FR-ADMIN-001)
+        ok 2 - returns platform KPIs and unmasked 16-digit NID to ADMIN in verification queue (FR-ADMIN-001)
+          ---
+          duration_ms: 1605.7829
+          type: 'test'
+          ...
+        # Subtest: enforces rejectionReason >= 5 chars (400 vs 200) and approves artisan + certificate (FR-ADMIN-002)
+        ok 3 - enforces rejectionReason >= 5 chars (400 vs 200) and approves artisan + certificate (FR-ADMIN-002)
+          ---
+          duration_ms: 1760.9047
+          type: 'test'
+          ...
+        # Subtest: blocks Admin self-deactivation (400) and hides suspended approved artisan from public search (FR-ADMIN-003)
+        ok 4 - blocks Admin self-deactivation (400) and hides suspended approved artisan from public search (FR-ADMIN-003)
+          ---
+          duration_ms: 1513.4262
+          type: 'test'
+          ...
+        # Subtest: soft-deactivates category linked to artisans vs hard-deletes unused category (FR-CAT-002, FR-CAT-003)
+        ok 5 - soft-deactivates category linked to artisans vs hard-deletes unused category (FR-CAT-002, FR-CAT-003)
+          ---
+          duration_ms: 1054.8942
+          type: 'test'
+          ...
+        1..5
+    ok 1 - FT-010: Admin RBAC, Queue, Unmasked NID, Approval/Rejection, User Suspension & Category Rules
+      ---
+      duration_ms: 6233.6564
+      type: 'suite'
+      ...
+    1..1
+ok 5 - Phase 2A Functional Tests: FT-010 (Admin Verification Queue, Users, Stats & Categories)
+  ---
+  duration_ms: 17704.2936
+  type: 'suite'
+  ...
+1..5
+# tests 32
+# suites 15
+# pass 29
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130402.4503

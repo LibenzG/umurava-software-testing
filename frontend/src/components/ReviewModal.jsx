@@ -25,10 +25,10 @@ export default function ReviewModal({ booking, onClose, onReviewSubmitted }) {
         comment: comment.trim(),
       });
 
-      if (res.data?.success) {
+      if (res?.success) {
         setSuccess(true);
         if (onReviewSubmitted) {
-          onReviewSubmitted(res.data.data.review);
+          onReviewSubmitted(res.data?.review);
         }
         setTimeout(() => {
           onClose();
@@ -36,8 +36,8 @@ export default function ReviewModal({ booking, onClose, onReviewSubmitted }) {
       }
     } catch (err) {
       setError(
-        err.response?.data?.message ||
-        err.response?.data?.error ||
+        err?.message ||
+        (typeof err?.error === 'string' ? err.error : null) ||
         'Failed to submit review'
       );
     } finally {

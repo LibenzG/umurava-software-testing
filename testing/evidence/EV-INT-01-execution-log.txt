@@ -1,0 +1,164 @@
+
+> umurava-backend@1.0.0 test:integration
+> node --env-file=.env.test --test --test-concurrency=1 tests/integration/*.test.js
+
+TAP version 13
+# Subtest: Phase 2B Integration Tests: IT-001, IT-002 & IT-003 (Middleware, Prisma ORM, Transactions & Defect Probes)
+    # Subtest: IT-001: Auth Middleware -> Controller -> Prisma User State Integration (FR-AUTH-006, 008, FR-USER-002, 003)
+        # Subtest: persists PATCH /api/auth/me and POST /api/auth/change-password across SQLite and invalidates old password
+        ok 1 - persists PATCH /api/auth/me and POST /api/auth/change-password across SQLite and invalidates old password
+          ---
+          duration_ms: 5606.3268
+          type: 'test'
+          ...
+        # Subtest: immediately revokes an active unexpired JWT (403) when Admin deactivates the user in SQLite
+        ok 2 - immediately revokes an active unexpired JWT (403) when Admin deactivates the user in SQLite
+          ---
+          duration_ms: 1050.8152
+          type: 'test'
+          ...
+        1..2
+    ok 1 - IT-001: Auth Middleware -> Controller -> Prisma User State Integration (FR-AUTH-006, 008, FR-USER-002, 003)
+      ---
+      duration_ms: 6664.485
+      type: 'suite'
+      ...
+# [Server Error] POST /api/bookings: This time slot is no longer available as another booking overlaps with it
+    # Subtest: IT-002: Concurrent Booking Transaction, Notifications & Prisma Error Mapping (P2002, P2025, P2003)
+        # Subtest: prevents concurrent double-booking via Prisma transaction and creates artisan notifications
+        ok 1 - prevents concurrent double-booking via Prisma transaction and creates artisan notifications
+          ---
+          duration_ms: 1053.9522
+          type: 'test'
+          ...
+# prisma:error 
+# Invalid `prisma.user.create()` invocation:
+# Unique constraint failed on the fields: (`email`)
+# prisma:error 
+# Invalid `prisma.category.update()` invocation:
+# An operation failed because it depends on one or more records that were required but not found. Record to update not found.
+# prisma:error 
+# Invalid `prisma.artisanProfile.create()` invocation:
+# Foreign key constraint violated: `foreign key`
+        # Subtest: maps real Prisma P2002 (unique -> 409), P2025 (not found -> 404), and P2003 (FK -> 400) via errorHandler
+        ok 2 - maps real Prisma P2002 (unique -> 409), P2025 (not found -> 404), and P2003 (FK -> 400) via errorHandler
+          ---
+          duration_ms: 102.6926
+          type: 'test'
+          ...
+        1..2
+    ok 2 - IT-002: Concurrent Booking Transaction, Notifications & Prisma Error Mapping (P2002, P2025, P2003)
+      ---
+      duration_ms: 1160.0062
+      type: 'suite'
+      ...
+# prisma:error 
+# Invalid `prisma.booking.delete()` invocation:
+# Foreign key constraint violated: `foreign key`
+    # Subtest: IT-003: Payment Ledger Integrity (onDelete: Restrict) & Suspected Defect Runtime Probes
+        # Subtest: IT-003a: persists completed payment ledger and enforces SQLite FK onDelete: Restrict on Booking (FR-PAY-005)
+        ok 1 - IT-003a: persists completed payment ledger and enforces SQLite FK onDelete: Restrict on Booking (FR-PAY-005)
+          ---
+          duration_ms: 3679.3222
+          type: 'test'
+          ...
+        # Subtest: IT-003b (SRS FR-BOOK-007 Probe -> DEF-002): masks counterpart phone on GET /api/bookings/:id/payment for PENDING booking
+        not ok 2 - IT-003b (SRS FR-BOOK-007 Probe -> DEF-002): masks counterpart phone on GET /api/bookings/:id/payment for PENDING booking
+          ---
+          duration_ms: 164.244
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\integration\\it-001-002-003-integration.test.js:365:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            DEF-002 CONFIRMED: GET /api/bookings/28578427-19e8-4412-8bd1-ed177f02eb40/payment exposed unmasked artisan phone "+250790066321" on PENDING booking (violates FR-BOOK-007)
+            + actual - expected
+            
+            + '+250790066321'
+            - null
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: ~
+          actual: '+250790066321'
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/integration/it-001-002-003-integration.test.js:388:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: IT-003c (SRS FR-CAT-001 Probe -> DEF-003): returns inactive categories to ADMIN on GET /api/categories?includeInactive=true
+        not ok 3 - IT-003c (SRS FR-CAT-001 Probe -> DEF-003): returns inactive categories to ADMIN on GET /api/categories?includeInactive=true
+          ---
+          duration_ms: 331.54
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\integration\\it-001-002-003-integration.test.js:395:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            DEF-003 CONFIRMED: GET /api/categories?includeInactive=true omitted deactivated category for authenticated ADMIN (missing optional authenticate middleware in category.routes.js:17)
+            
+            false !== true
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: true
+          actual: false
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/integration/it-001-002-003-integration.test.js:418:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: IT-003d (SRS FR-BOOK-008 Probe -> DEF-006): returns 404 on secondary booking routes after soft-delete
+        not ok 4 - IT-003d (SRS FR-BOOK-008 Probe -> DEF-006): returns 404 on secondary booking routes after soft-delete
+          ---
+          duration_ms: 316.114
+          type: 'test'
+          location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\integration\\it-001-002-003-integration.test.js:425:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            DEF-006 CONFIRMED: GET /api/bookings/5afe939f-0b86-404c-9f18-6579c08dfad9/payment returned HTTP 200 for a soft-deleted booking (payment.controller.js does not check deletedAt)
+            
+            200 !== 404
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 404
+          actual: 200
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///C:/Users/user/Desktop/UMURAVA-SENG8325-GroupE/backend/tests/integration/it-001-002-003-integration.test.js:458:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..4
+    not ok 3 - IT-003: Payment Ledger Integrity (onDelete: Restrict) & Suspected Defect Runtime Probes
+      ---
+      duration_ms: 4496.6998
+      type: 'suite'
+      location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\integration\\it-001-002-003-integration.test.js:319:3'
+      failureType: 'subtestsFailed'
+      error: '3 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..3
+not ok 1 - Phase 2B Integration Tests: IT-001, IT-002 & IT-003 (Middleware, Prisma ORM, Transactions & Defect Probes)
+  ---
+  duration_ms: 18202.2653
+  type: 'suite'
+  location: 'C:\\Users\\user\\Desktop\\UMURAVA-SENG8325-GroupE\\backend\\tests\\integration\\it-001-002-003-integration.test.js:31:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 8
+# suites 4
+# pass 5
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21771.8663

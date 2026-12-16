@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import api from '../api/client';
 import { getCategories } from '../api/artisan.api';
 import Avatar from '../components/common/Avatar';
@@ -42,11 +42,24 @@ const POPULAR_DISTRICTS = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [healthStatus, setHealthStatus] = useState(null);
   const [categories, setCategories] = useState([]);
   const [selectedDistrict, setSelectedDistrict] = useState('Gasabo');
   const [selectedCategory, setSelectedCategory] = useState('');
   const [searchKeyword, setSearchKeyword] = useState('');
+
+  useEffect(() => {
+    if (!location.hash) return;
+    const targetId = location.hash.slice(1);
+    const frameId = requestAnimationFrame(() => {
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [location.hash, location.key]);
 
   useEffect(() => {
     // Health check verification against backend
@@ -88,7 +101,7 @@ export default function LandingPage() {
             </span>
           </div>
           <div className="text-slate-500 font-medium">
-            Software Modeling Course Project • Kigali, Rwanda
+            Software Testing Course Project • Kigali, Rwanda
           </div>
         </div>
       </div>
@@ -235,7 +248,7 @@ export default function LandingPage() {
       </section>
 
       {/* Categories Grid (Linked Directly to Search) */}
-      <section id="categories" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="categories" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
           <h2 className="text-3xl font-extrabold text-slate-900 font-['Outfit']">
             Browse Artisans by Trade
@@ -272,7 +285,7 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section id="how-it-works" className="bg-slate-900 text-white py-16 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 my-10">
+      <section id="how-it-works" className="scroll-mt-20 bg-slate-900 text-white py-16 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 my-10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
             <span className="text-rwanda-yellow text-xs font-extrabold tracking-wider uppercase">

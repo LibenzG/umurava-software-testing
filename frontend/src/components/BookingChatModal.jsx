@@ -38,9 +38,9 @@ export default function BookingChatModal({ booking, currentUserId, currentUserRo
     try {
       if (initial) setLoading(true);
       const res = await getBookingMessages(booking.id, { limit: 100 });
-      if (res.data?.success) {
-        setMessages(res.data.data.messages || []);
-        setChatMeta(res.data.data.chatMetadata || null);
+      if (res?.success) {
+        setMessages(res.data?.messages || []);
+        setChatMeta(res.data?.chatMetadata || null);
         // Automatically mark read
         if (!isAdmin) {
           markBookingMessagesAsRead(booking.id).catch(() => {});
@@ -48,7 +48,7 @@ export default function BookingChatModal({ booking, currentUserId, currentUserRo
       }
     } catch (err) {
       if (initial) {
-        setError(err.response?.data?.message || 'Failed to load booking messages');
+        setError(err?.message || 'Failed to load booking messages');
       }
     } finally {
       if (initial) {
@@ -82,13 +82,13 @@ export default function BookingChatModal({ booking, currentUserId, currentUserRo
       setSending(true);
       setError(null);
       const res = await sendBookingMessage(booking.id, { content: trimmed });
-      if (res.data?.success) {
-        setMessages((prev) => [...prev, res.data.data]);
+      if (res?.success) {
+        setMessages((prev) => [...prev, res.data]);
         setNewText('');
         setTimeout(() => scrollToBottom(true), 50);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to send message');
+      setError(err?.message || 'Failed to send message');
     } finally {
       setSending(false);
     }

@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import prisma from '../config/prisma.js';
+import { getJwtSecret } from '../config/jwt.js';
 import { ROLES, VERIFICATION_STATUSES } from '../constants/enums.js';
 import { normalizeRwandaPhone } from '../utils/phone.js';
 
@@ -16,7 +17,7 @@ const generateToken = (user) => {
       email: user.email,
       role: user.role,
     },
-    process.env.JWT_SECRET || 'umurava_super_secret_jwt_key_2026_auca_software_modeling',
+    getJwtSecret(),
     {
       expiresIn: process.env.JWT_EXPIRES_IN || '7d',
     }

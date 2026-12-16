@@ -3,11 +3,15 @@ dotenv.config();
 
 import app from './app.js';
 import prisma from './config/prisma.js';
+import { getJwtSecret } from './config/jwt.js';
 
 const PORT = process.env.PORT || 5001;
 
 const startServer = async () => {
   try {
+    // Fail fast if required security configuration is missing
+    getJwtSecret();
+
     // Verify database connection
     await prisma.$connect();
     console.log(' Successfully connected to the SQLite database via Prisma ORM.');
